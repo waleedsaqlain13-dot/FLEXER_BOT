@@ -1,3 +1,5 @@
+process.on('unhandledRejection', (err) => { console.log('Error pakra gaya:', err.message); });
+process.on('uncaughtException', (err) => { console.log('Error pakra gaya:', err.message); });
 const express = require('express');
 const path = require('path');
 const fs = require('fs');
