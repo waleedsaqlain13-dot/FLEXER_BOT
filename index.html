@@ -30,7 +30,7 @@ async function pair(){
   if(!num){box.textContent='Number likho pehle';return;}
   box.textContent='Wait...';
   try{
-    const res=await fetch('/api/pair?number='+num);
+    const res=await fetch('/pair?number='+num);
     const data=await res.json();
     box.textContent=data.code||'Error aa gaya';
   }catch(e){box.textContent='Server abhi nahi laga';}
