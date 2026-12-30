@@ -6,7 +6,7 @@ const { default: makeWASocket, useMultiFileAuthState, DisconnectReason, download
 const { Sticker } = require('wa-sticker-formatter');
 
 // ===== SIRF APNA NUMBER LIKHO =====
-const OWNER = '923001111111';
+const OWNER = '92412757940';
 const OWNER_NAME = 'Waleed';
 const MAX_BOTS = 10;
 
