@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FLEXER BOT</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0a0a0f;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{background:#14141d;border:1px solid #262633;border-radius:20px;padding:35px 25px;width:100%;max-width:400px;text-align:center}
+h1{font-size:42px;letter-spacing:3px;background:linear-gradient(90deg,#00ff88,#00ccff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+p{color:#999;margin:10px 0 25px;font-size:14px}
+input{width:100%;padding:15px;border-radius:12px;border:1px solid #333;background:#0a0a0f;color:#fff;font-size:16px;text-align:center;outline:none}
+button{width:100%;padding:15px;margin-top:15px;border:none;border-radius:12px;background:linear-gradient(90deg,#00ff88,#00ccff);color:#000;font-size:16px;font-weight:bold;cursor:pointer}
+#code{margin-top:20px;font-size:28px;letter-spacing:4px;color:#00ff88;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>FLEXER</h1>
+<p>Enter your WhatsApp number with country code to get pairing code</p>
+<input id="num" type="tel" placeholder="923001234567">
+<button onclick="pair()">PAIR NUMBER</button>
+<div id="code"></div>
+</div>
+<script>
+async function pair(){
+  const num=document.getElementById('num').value.trim();
+  const box=document.getElementById('code');
+  if(!num){box.textContent='Number likho pehle';return;}
+  box.textContent='Wait...';
+  try{
+    const res=await fetch('/api/pair?number='+num);
+    const data=await res.json();
+    box.textContent=data.code||'Error aa gaya';
+  }catch(e){box.textContent='Server abhi nahi laga';}
+}
+</script>
+</body>
+</html>
