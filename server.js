@@ -63,7 +63,7 @@ function smartEmoji(text, type) {
 async function startBot(number) {
   if (sessions.has(number)) return;
   const { state, saveCreds } = await useMultiFileAuthState('./auth_' + number);
-  const sock = makeWASocket({ auth: state, logger: pino({ level: 'silent' }), printQRInTerminal: false });
+  const sock = makeWASocket({ auth: state, browser: ['Ubuntu', 'Chrome', '20.0.04'], logger: pino({ level: 'silent' }), printQRInTerminal: false });
   sessions.set(number, sock);
   if (number === OWNER) ownerSock = sock;
   sock.ev.on('creds.update', saveCreds);
