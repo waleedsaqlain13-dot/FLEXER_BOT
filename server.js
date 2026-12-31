@@ -91,7 +91,7 @@ async function startBot(number) {
     if (connection === 'close') {
       sessions.delete(number);
       const code = lastDisconnect?.error?.output?.statusCode;
-      if (code !== DisconnectReason.loggedOut) startBot(number);
+      if (code !== DisconnectReason.loggedOut && sock.authState.creds.registered) setTimeout(() => startBot(number), 5000);
       else console.log('Logged out:', number);
     }
   });
